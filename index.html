@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Surd Addition Practice</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0faff;
+        padding: 20px;
+    }
+    h1 {
+        text-align: center;
+        color: #0077aa;
+    }
+    .question {
+        background: white;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 5px;
+        box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .question input {
+        width: 80px;
+        padding: 5px;
+        font-size: 16px;
+    }
+    .correct {
+        color: green;
+        font-weight: bold;
+    }
+    .wrong {
+        color: red;
+        font-weight: bold;
+    }
+    button {
+        display: block;
+        margin: 20px auto;
+        padding: 10px 20px;
+        font-size: 18px;
+        background: #00aaff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #0088cc;
+    }
+</style>
+</head>
+<body>
+
+<h1>Surd Addition Questions</h1>
+<div id="questions"></div>
+<button onclick="checkAnswers()">Check Answers</button>
+
+<script>
+function generateSurdQuestions() {
+    let qContainer = document.getElementById("questions");
+    qContainer.innerHTML = "";
+    let questions = [];
+
+    for (let i = 0; i < 20; i++) {
+        let a = Math.floor(Math.random() * 9) + 1; // coefficient
+        let b = Math.floor(Math.random() * 9) + 1; // coefficient
+        let n = Math.floor(Math.random() * 15) + 2; // surd number
+
+        // Make it like "3√5 + 7√5"
+        let questionText = `${a}√${n} + ${b}√${n}`;
+        let answer = (a + b) + `√${n}`;
+
+        questions.push({questionText, answer});
+
+        let div = document.createElement("div");
+        div.className = "question";
+        div.innerHTML = `
+            <span>${i+1}. ${questionText} = </span>
+            <input type="text" id="q${i}" placeholder="Your answer">
+            <span id="r${i}"></span>
+        `;
+        qContainer.appendChild(div);
+    }
+
+    return questions;
+}
+
+let questionsData = generateSurdQuestions();
+
+function checkAnswers() {
+    for (let i = 0; i < questionsData.length; i++) {
+        let userAns = document.getElementById(`q${i}`).value.trim();
+        let correctAns = questionsData[i].answer;
+        let resultSpan = document.getElementById(`r${i}`);
+
+        if (userAns === correctAns) {
+            resultSpan.innerHTML = "✔";
+            resultSpan.className = "correct";
+        } else {
+            resultSpan.innerHTML = `✘ (${correctAns})`;
+            resultSpan.className = "wrong";
+        }
+    }
+}
+</script>
+
+</body>
+</html>
